@@ -1,59 +1,4 @@
-""" 
-i use input for prompting the user a question like to enterthe word he wants to look for
-for example word = input(" enter word")
-then at end i run this print( other stuff, word)
-i also use if statement and use only 2 == not 3, for if statement, remember else
-i remember to use f string, like curly braces
-
-i also use integer for numbers like a= int(input("enetr number: "))
-then at end i print(f"your number is {a}")
-
-i import random incase i need to generate a number
-i also use while or if and or and not and and
-i add the q to quit, basically i can use this example from canvas:  
-
-user_input = input("Enter your current step count (or 'q' to quit): ")
-
-    if user_input === "q" or user_input === "quit":
-        break
-        
- i also use the array and the .index
- i aslo use tuples and lists(really heavy part ig) especially for finding most used word and stuff
-
-for the article i just use an array to store it like articletext[ (then i store it here if possible)]       
-
-i aslo use dictionary and key value pairs
-and strings
-
-i use len to return number of characters in a string
-
-i also use this:
-
- isupper(): Checks if the character is uppercase (A-Z).
-islower(): Checks if the character is lowercase (a-z).
-isdigit(): Checks if the character is a number (0-9).
-isalnum(): Checks if the character is alphanumeric (a letter or number). We can then negate this check char.isalnum()) to identify symbols (not alphanumeric).
-
-i also use file handling and logging
-
-i import this if needed : from mathtools.arithmetic import add, subtract, multiply, divide
-i can also use input validation
-i also use functions:
-
-objectives: Counting the number of times a specific word is used(count_specific_word(str, str)(Edge Cases: If no matches are found, the function should return 0.))
-Identifying the most common word(identify_most_common_word(str)(Edge Cases: An empty string should return None.))
-Calculating the average length of words(calculate_average_word_length(str)(Edge Cases: An empty string should return 0.))
-Counting the number of paragraphs(count_paragraphs(str)(Edge Cases: An empty string should return 1.))
-Counting the number of sentences in the text.(count_sentences(str)(Edge Cases: An empty string should return 1.))
-
-
-i ensure to use these: r"\w+\b" matchwords with no punctuation
-r"(?<=[.!?])+" used to split on sentences
-"\n\n" split linebreak
-
-
-"""
-
+import random
 
 article = """ACME Inc. Unveils Revolutionary Apple Pie Machine, Transforming Baking with Automation
 
@@ -94,7 +39,6 @@ Looking ahead, ACME Inc. plans to expand its range of automated baking machines.
 The Apple Pie Master from ACME Inc. represents a significant advancement in the field of culinary technology. By automating the process of baking apple pies, this machine not only makes baking more accessible but also sets a new standard for the integration of technology in traditional cooking practices. As more consumers and businesses adopt this technology, it could well redefine our cooking experiences and expectations."""
 
 
-
 def count_specific_word(text, word):
     if text == "":
         return 0
@@ -110,14 +54,12 @@ def count_specific_word(text, word):
     return count
 
 
-
 def identify_most_common_word(text):
     if text == "":
         return None
     words = text.split()
     word_counts = {}
     for w in words:
-        
         clean = ""
         for char in w:
             if char.isalnum():
@@ -135,7 +77,6 @@ def identify_most_common_word(text):
             highest = word_counts[key]
             most_common = key
     return most_common
-
 
 
 def calculate_average_word_length(text):
@@ -160,13 +101,12 @@ def calculate_average_word_length(text):
 def count_paragraphs(text):
     if text == "":
         return 1
-    paragraphs = text.split("\n\n")
+    paragraphs = text.split("\n")
     count = 0
     for p in paragraphs:
         if p != "":
             count = count + 1
     return count
-
 
 
 def count_sentences(text):
@@ -179,28 +119,8 @@ def count_sentences(text):
     return count
 
 
-
 print("Welcome to the News Article Analyzer!")
-
-user_input = input("Enter the word you want to search for (or 'q' to quit): ")
-
-while user_input != "q" and user_input != "quit":
-
-    word_count = count_specific_word(article, user_input)
-    print(f"The word '{user_input}' appears {word_count} times in the article.")
-
-    most_common = identify_most_common_word(article)
-    print(f"The most common word in the article is: {most_common}")
-
-    avg_length = calculate_average_word_length(article)
-    print(f"The average word length in the article is: {avg_length:.2f} characters")
-
-    paragraphs = count_paragraphs(article)
-    print(f"The number of paragraphs in the article is: {paragraphs}")
-
-    sentences = count_sentences(article)
-    print(f"The number of sentences in the article is: {sentences}")
-
-    user_input = input("\nEnter another word to search for (or 'q' to quit): ")
-
-print("Goodbye!")
+print("Most common word:", identify_most_common_word(article))
+print("Average word length:", calculate_average_word_length(article))
+print("Number of pargaphs:", count_paragraphs(article))
+print("Number of sentences:", count_sentences(article))
